@@ -68,6 +68,8 @@ defmodule UrfyWeb.Router do
       on_mount: [{UrfyWeb.UserAuth, :ensure_authenticated}] do
       live "/users/settings", UserSettingsLive, :edit
       live "/users/settings/confirm_email/:token", UserSettingsLive, :confirm_email
+      live "/riot_id", RiotIdLive
+      live "/lobby", LobbyLive
     end
   end
 

@@ -8,6 +8,7 @@ defmodule Urfy.Users.User do
     field :hashed_password, :string, redact: true
     field :current_password, :string, virtual: true, redact: true
     field :confirmed_at, :utc_datetime
+    field :riot_id_game_name, :string
 
     timestamps(type: :utc_datetime)
   end
@@ -101,6 +102,11 @@ defmodule Urfy.Users.User do
       %{changes: %{email: _}} = changeset -> changeset
       %{} = changeset -> add_error(changeset, :email, "did not change")
     end
+  end
+
+  def riot_id_game_name_changeset(user, attrs) do
+    user
+    |> cast(attrs, [:riot_id_game_name])
   end
 
   @doc """

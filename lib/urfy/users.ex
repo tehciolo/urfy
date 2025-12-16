@@ -108,6 +108,10 @@ defmodule Urfy.Users do
     User.email_changeset(user, attrs, validate_email: false)
   end
 
+  def change_user_riot_id_game_name(user, attrs \\ %{}) do
+    User.riot_id_game_name_changeset(user, attrs)
+  end
+
   @doc """
   Emulates that the email will change without actually changing
   it in the database.
@@ -144,6 +148,11 @@ defmodule Urfy.Users do
     else
       _ -> :error
     end
+  end
+
+  def update_user_riot_id_game_name(user, params) do
+    changeset = change_user_riot_id_game_name(user, params)
+    Repo.update(changeset)
   end
 
   defp user_email_multi(user, email, context) do
